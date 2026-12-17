@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { getTodos, createTodo, deleteTodo } from "../services/api";
-import "./Dashboard.css";
+import "./dashboard.css";
 
 function Dashboard() {
     const [todos, setTodos] = useState([]);
