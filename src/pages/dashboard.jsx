@@ -28,17 +28,17 @@ function Dashboard() {
     }, [token]);
 
     const handleAddTodo = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        try {
-            const newTodo = await createTodo(token, title);
-            setTodos(data.todos);
-            setTitle("");
-            setError("");
-        } catch (err) {
-            setError(err.message);
-        }
-    };
+    try {
+        const newTodo = await createTodo(token, title);
+        setTodos([...todos, newTodo.todo || newTodo]);
+        setTitle("");
+        setError("");
+    } catch (err) {
+        setError(err.message);
+    }
+};
 
     const handleDeleteTodo = async (id) => {
         try {
